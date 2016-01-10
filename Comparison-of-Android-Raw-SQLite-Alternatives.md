@@ -1,3 +1,17 @@
+I don't mind using SQLite, but...OK, I do mind.
+It's the year 2016; Why is Google still recommending developers write SQL statements to update objects in a database?
+Because they don't have an Object Relation Mapping database?
+Also, I am guessing 
+
+All I want to do is serialize a POJO to persistent storage, and deserialize it back to an POJO.
+Is this too much to ask?
+Apparently it is.
+
+I don't want to use raw Hibernate or Serializable.
+I want something smart and efficient, that only updates the fields that have changed, and not the entire object.
+
+In no particular order, here are some solutions that I am looking in to, with various pros and cons listed:
+
     //  Realm: https://realm.io/docs/java/latest/
     //      https://github.com/realm/realm-java
     //      Lesser of the evils
