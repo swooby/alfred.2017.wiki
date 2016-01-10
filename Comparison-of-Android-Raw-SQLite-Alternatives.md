@@ -1,5 +1,3 @@
-# Comparison of Android Object-Relational Mappings (ORMs)
-
     //  Realm: https://realm.io/docs/java/latest/
     //      https://github.com/realm/realm-java
     //      Lesser of the evils
