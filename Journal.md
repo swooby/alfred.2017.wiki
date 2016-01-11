@@ -5,4 +5,16 @@
 
 I have no idea what idea MZ is really envisioning, but the idea that has been brewing in my mind for many years (even before 2014) has been a purely Android based one. You can think of it kind of like an actually useful Google Now.
 
-One missing ingredient is how to actually interact with the thing. First of all, Google Now has no public API that I know of. Second of all, Google Now is useless when the screen is locked/off. So, how to get it to work? ...
+One missing ingredient is how to actually interact with the thing. First of all, Google Now has no public API [that I know of]. Secondly, Google Now is useless when the screen is locked/off. So, how to get it to work? I've been on the lookout for a long time, even longer than Android has been public, for a magic "button". I imagine lots of people have. Something similar to the Star Trek Communicator Badge. A built in microphone would be ideal, but a supplementing secondary headset would be acceptable.
+
+At Twisted Pair (bought and ruined by Motorola Solutions in 2014) we had several of BluComm's early versions of their BluPTT button laying around:  
+![](http://www.blucomm.com/BluPTT-flyer.jpg)
+Notice that it says it works with iOS only; Since it is a BLE4.0 device, that tells me that it is also an iBeacon. That also tells me they don't have the smarts to get an iBeacon to work on an Android.
+
+I now work at Pebblebee, writing their Android app. Yes, the app has its problems (I'd be glad to discuss at another time, but it isn't relative to this post), but their devices are actually pretty decent. Their newer device, The Pebblebee Stone (https://pebblebee.com/stone/), is an iBeacon. It really doesn't matter, since an iBeacon is irrelevant to a properly designed Android app; it's just a BLE device with a specifically formatted "Manufacturer Specific Data". Pebblebee's devices use the MSD to indicate button clicks (and for the Stone: Long-Click, Temperature, and Motion).
+
+This is enough for an Android app running as a "Foreground Service" to react and open the microphone (either the phone's or a headset) and start recording. Stream that recording through PocketSphinx (https://github.com/cmusphinx/pocketsphinx-android) and you have some primitive Speech To Text. Use that text to trigger a state machine to interpret a command.
+
+That's the basics of what Alfred is.
+
+Why "Alfred"? It turns out there is a technical problem with that name (more on that in another post), but the reason for the name is because people at work have been calling me Batman for years (I guess it is a compliment based on me jumping in to the code and saving the day?), and we all know who Batman's assistant is...other than poor Robin.
